@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kevin — Sites web & applications</title>
+<meta name="description" content="Portfolio de Kevin : applications web et mobiles, plateformes et sites professionnels.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f3ec; --ink:#16181d; --muted:#5d616b; --line:#dcd6c8; --card:#fffdf8;
+    --accent:#1f5c4a; --accent-soft:#e3ede8; --tag:#efe9dc;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#111312; --ink:#ecebe6; --muted:#a3a7a1; --line:#2a2e2c; --card:#181b1a; --accent:#7fc4a8; --accent-soft:#1c2a25; --tag:#232725; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-family:Fraunces,serif;font-weight:600;font-size:20px;text-decoration:none}
+  nav a{font-size:14px;color:var(--muted);text-decoration:none;margin-left:22px}
+  nav a:hover{color:var(--ink)}
+  nav a.call{background:var(--accent);color:var(--bg);padding:8px 14px;border-radius:99px;font-weight:600}
+  .contact{padding:64px 0;border-top:1px solid var(--line);text-align:center}
+  .contact .btn{display:inline-block;margin-top:22px;background:var(--accent);color:var(--bg);text-decoration:none;font-weight:600;padding:14px 26px;border-radius:99px;font-size:18px}
+  .hero{padding:96px 0 72px}
+  .eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  h1{font-family:Fraunces,serif;font-weight:400;font-size:clamp(40px,6vw,76px);line-height:1.04;margin:18px 0 22px;letter-spacing:-.02em;max-width:14ch}
+  .lead{font-size:19px;color:var(--muted);max-width:60ch;margin:0}
+  .stats{display:flex;gap:44px;margin-top:44px;flex-wrap:wrap}
+  .stats b{display:block;font-family:Fraunces,serif;font-size:36px;font-weight:600}
+  .stats span{font-size:14px;color:var(--muted)}
+  section.block{padding:56px 0;border-top:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin-bottom:30px;flex-wrap:wrap}
+  h2{font-family:Fraunces,serif;font-weight:400;font-size:clamp(28px,3.4vw,40px);margin:0;letter-spacing:-.01em}
+  .sec-head p{margin:0;color:var(--muted);max-width:52ch}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+  .grid.three{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:900px){.grid,.grid.three{grid-template-columns:1fr}}
+  .grid>*,.skills>*{min-width:0}
+  @media(max-width:560px){nav a:not(.call){display:none}.stats{gap:28px}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease}
+  .card:hover{transform:translateY(-3px);box-shadow:0 18px 40px -22px rgba(0,0,0,.35)}
+  .shot{aspect-ratio:16/10;overflow:hidden;background:#ddd;border-bottom:1px solid var(--line);display:block}
+  .shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .6s ease}
+  .card:hover .shot img{transform:scale(1.025)}
+  .shot.icon{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0e3b2e,#1f5c4a)}
+  .shot.icon img{width:38%;height:auto;border-radius:22%;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+  .body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  h3{margin:0;font-size:20px;font-weight:600;letter-spacing:-.01em}
+  .kind{font-size:13px;color:var(--muted)}
+  .body p{margin:0;color:var(--muted);font-size:15px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+  .tag{font-size:12px;background:var(--tag);padding:3px 9px;border-radius:99px}
+  .badge{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+  .badge.demo{background:var(--tag);color:var(--muted)}
+  .link{margin-top:auto;padding-top:10px;font-size:14px;font-weight:600;color:var(--accent);text-decoration:none}
+  .link:hover{text-decoration:underline}
+  .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  @media(max-width:900px){.skills{grid-template-columns:1fr 1fr}}
+  .skill{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--card)}
+  .skill h4{margin:0 0 6px;font-size:16px}
+  .skill p{margin:0;font-size:14px;color:var(--muted)}
+  footer{padding:56px 0 72px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+  footer a{color:var(--accent);font-weight:600}
+  .feature{display:grid;grid-template-columns:1.35fr 1fr;margin-bottom:28px}
+  .feature .shot{aspect-ratio:auto;height:100%;border-bottom:0;border-right:1px solid var(--line)}
+  .feature .body{padding:34px 34px 32px;gap:14px}
+  .feature h3{font-family:Fraunces,serif;font-weight:400;font-size:34px}
+  .feature .badge{background:#b8862e;color:#fff}
+  @media(max-width:900px){.feature{grid-template-columns:1fr}.feature .shot{aspect-ratio:21/9;border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#">Kevin<span style="color:var(--accent)">.</span></a>
+  <nav><a href="#applications">Applications</a><a href="#sites">Sites</a><a href="#savoir-faire">Savoir-faire</a><a class="call" href="tel:+33641478339">06 41 47 83 39</a></nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">Sites web &amp; applications</div>
+    <h1>Je conçois des outils utiles, propres et prêts à servir.</h1>
+    <p class="lead">Plateformes, applications mobiles, outils de gestion et sites professionnels : du besoin à la mise en ligne, avec un soin particulier pour le design, la lisibilité sur mobile et la fiabilité.</p>
+    <div class="stats">
+      <div><b>16</b><span>projets présentés</span></div>
+      <div><b>7</b><span>applications &amp; plateformes</span></div>
+      <div><b>100 %</b><span>en ligne, consultables</span></div>
+    </div>
+  </section>
+
+  <section class="block" id="applications">
+    <div class="sec-head">
+      <h2>Applications &amp; plateformes</h2>
+      <p>Des produits avec comptes, données, parcours utilisateur et logique métier.</p>
+    </div>
+    <div class="grid">
+
+      <article class="card">
+        <a class="shot" href="https://kevinhadad36.github.io/amanah-jobs-demo/" target="_blank" rel="noopener"><img src="img/amanah.jpg" alt="Page d'accueil d'Amanah Jobs" loading="lazy"></a>
+        <div class="body">
+          <div class="row"><h3>Amanah Jobs</h3><span class="badge demo">Démo publique</span></div>
+          <div class="kind">Plateforme d'emploi</div>
+          <p>Offres d'emploi, de stage et d'alternance, espaces candidats et recruteurs, recherche par poste et par ville. La démo utilise des offres et entreprises fictives.</p>
+          <div class="tags"><span class="tag">Next.js</span><span class="tag">Prisma</span><span class="tag">Comptes utilisateurs</span></div>
+          <a class="link" href="https://kevinhadad36.github.io/amanah-jobs-demo/" target="_blank" rel="noopener">Voir la démo →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="https://kevinhadad36.github.io/comtour-gestion/" target="_blank" rel="noopener"><img src="img/comtour.jpg" alt="Écran de connexion de ComTour Gestion" loading="lazy"></a>
+        <div class="body">
+          <div class="row"><h3>ComTour Gestion</h3><span class="badge">Outil métier</span></div>
+          <div class="kind">Application de gestion</div>
+          <p>Application de gestion administrative, commerciale et financière conçue pour une agence de voyages : espace sécurisé et suivi des opérations.</p>
+          <div class="tags"><span class="tag">Back-office</span><span class="tag">Connexion sécurisée</span></div>
+          <a class="link" href="https://kevinhadad36.github.io/comtour-gestion/" target="_blank" rel="noopener">Voir l'application →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="https://kevinhadad36.github.io/madrassat-umm-junayd/" target="_blank" rel="noopener"><img src="img/madrassat.jpg" alt="Page d'accueil de la Madrassa d'Umm Junayd" loading="lazy"></a>
+        <div class="body">
+          <div class="row"><h3>Madrassa d'Umm Junayd</h3><span class="badge demo">Démo</span></div>
+          <div class="kind">Plateforme éducative pour enfants</div>
+          <p>Apprentissage de la lecture de l'arabe dès 4 ans : leçons progressives, jeux éducatifs, fiches mémo, espace élève et essai gratuit.</p>
+          <div class="tags"><span class="tag">Next.js</span><span class="tag">Espace élève</span><span class="tag">Jeux éducatifs</span></div>
+          <a class="link" href="https://kevinhadad36.github.io/madrassat-umm-junayd/" target="_blank" rel="noopener">Voir la plateforme →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="https://kevinhadad36.github.io/revisio-formation/" target="_blank" rel="noopener"><img src="img/revisio.jpg" alt="Page d'accueil de Révisio" loading="lazy"></a>
+        <div class="body">
+          <div class="row"><h3>Révisio</h3><span class="badge demo">Démo</span></div>
+          <div class="kind">Plateforme de formation en ligne</div>
+          <p>Comptes, cours, fiches de révision par thème, QCM corrigés automatiquement et tableau de bord de progression, sur ordinateur et mobile.</p>
+          <div class="tags"><span class="tag">QCM</span><span class="tag">Suivi de progression</span><span class="tag">Responsive</span></div>
+          <a class="link" href="https://kevinhadad36.github.io/revisio-formation/" target="_blank" rel="noopener">Voir la démo →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="https://kevinhadad36.github.io/masdjid-app/" target="_blank" rel="noopener"><img src="img/masdjid.jpg" alt="Écran des horaires de prière de Masdjid" loading="lazy"></a>
+        <div class="body">
+          <div class="row"><h3>Masdjid</h3><span class="badge">Application mobile</span></div>
+          <div class="kind">Horaires de prière &amp; mosquées</div>
+          <p>Horaires de prière par ville, prochaine prière en direct, carte, trajets et suivi de régularité, pensée d'abord pour le téléphone.</p>
+          <div class="tags"><span class="tag">Mobile first</span><span class="tag">Carte</span><span class="tag">Temps réel</span></div>
+          <a class="link" href="https://kevinhadad36.github.io/masdjid-app/" target="_blank" rel="noopener">Ouvrir l'application →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot icon" href="https://kevinhadad36.github.io/kalimat/" target="_blank" rel="noopener"><img src="img/kalimat-icon.jpg" alt="Icône de l'application Kalimāt" loading="lazy"></a>
+        <div class="body">
+          <div class="row"><h3>Kalimāt</h3><span class="badge">Application mobile</span></div>
+          <div class="kind">Apprentissage du vocabulaire coranique</div>
+          <p>Évaluation adaptative du niveau, sessions quotidiennes, 7 jeux, répétition espacée et lexique de 4 782 mots, construit à partir de données sourcées et vérifiées.</p>
+          <div class="tags"><span class="tag">React Native</span><span class="tag">Expo</span><span class="tag">TypeScript</span><span class="tag">SQLite hors ligne</span></div>
+          <a class="link" href="https://kevinhadad36.github.io/kalimat/" target="_blank" rel="noopener">Ouvrir l'application →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="https://kevinhadad36.github.io/entraide-comores-toulouse/" target="_blank" rel="noopener"><img src="img/entraide.jpg" alt="Page d'accueil du réseau des entrepreneurs comoriens de Toulouse" loading="lazy"></a>
+        <div class="body">
+          <div class="row"><h3>Réseau des entrepreneurs comoriens</h3><span class="badge">Plateforme</span></div>
+          <div class="kind">Réseau associatif · Toulouse</div>
+          <p>Annuaire des membres avec recherche par métier, partage de compétences, projets communs, accompagnement à la création d'entreprise et adhésion.</p>
+          <div class="tags"><span class="tag">Annuaire</span><span class="tag">Adhésion</span><span class="tag">Communauté</span></div>
+          <a class="link" href="https://kevinhadad36.github.io/entraide-comores-toulouse/" target="_blank" rel="noopener">Voir le site →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="https://kevinhadad36.github.io/monimo/" target="_blank" rel="noopener"><img src="img/monimo.jpg" alt="Page d'accueil de Monimo Immobilier" loading="lazy"></a>
+        <div class="body">
+          <div class="row"><h3>Monimo Immobilier</h3><span class="badge demo">Maquette</span></div>
+          <div class="kind">Agence immobilière · Moroni, Comores</div>
+          <p>Catalogue de biens à louer et à vendre (maisons, terrains, locaux, entrepôts) et prise de contact directe par WhatsApp.</p>
+          <div class="tags"><span class="tag">Catalogue de biens</span><span class="tag">WhatsApp</span></div>
+          <a class="link" href="https://kevinhadad36.github.io/monimo/" target="_blank" rel="noopener">Voir le site →</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="block" id="sites">
+    <div class="sec-head">
+      <h2>Sites &amp; boutiques en ligne</h2>
+      <p>Des sites vitrines pensés pour convertir : appel, devis, commande ou réservation en un geste.</p>
+    </div>
+    <article class="card feature">
+      <a class="shot" href="https://aroma247.fr/" target="_blank" rel="noopener"><img src="img/aroma.jpg" alt="Boutique en ligne Aroma24/7"></a>
+      <div class="body">
+        <div class="row"><span class="kind">Projet phare · E-commerce</span><span class="badge">En ligne</span></div>
+        <h3>Aroma24/7</h3>
+        <p>Boutique en ligne de parfums d'intérieur, diffuseurs et huiles parfumées. Migration complète d'un site WordPress / WooCommerce vers Shopify : catalogue produits, collections, pages légales, thème Athora personnalisé et parcours d'achat.</p>
+        <div class="tags"><span class="tag">Shopify</span><span class="tag">Migration WooCommerce</span><span class="tag">Catalogue produits</span><span class="tag">Paiement en ligne</span></div>
+        <a class="link" href="https://aroma247.fr/" target="_blank" rel="noopener">aroma247.fr →</a>
+      </div>
+    </article>
+    <div class="grid three">
+
+      <article class="card">
+        <a class="shot" href="https://assistancesitara.com/" target="_blank" rel="noopener"><img src="img/sitara.jpg" alt="Site d'Assistance Sitara" loading="lazy"></a>
+        <div class="body">
+          <div class="row"><h3>Assistance Sitara</h3><span class="badge">En ligne</span></div>
+          <div class="kind">Aide à domicile · Comores</div>
+          <p>Aide à domicile et soins pour les familles de la diaspora : services, tarifs, zones desservies, blog et contact direct par WhatsApp.</p>
+          <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span></div>
+          <a class="link" href="https://assistancesitara.com/" target="_blank" rel="noopener">assistancesitara.com →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="https://samuelelagage.fr/" target="_blank" rel="noopener"><img src="img/elagage.jpg" alt="Site de Samuel Élagage" loading="lazy"></a>
+        <div class="body">
+          <div class="row"><h3>Samuel Élagage</h3><span class="badge">En ligne</span></div>
+          <div class="kind">Élagueur · Tarn &amp; Aveyron</div>
+          <p>Site d'artisan sur son propre nom de domaine : services, réalisations, zone d'intervention, appel et devis gratuit.</p>
+          <a class="link" href="https://samuelelagage.fr/" target="_blank" rel="noopener">samuelelagage.fr →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="https://kevinhadad36.github.io/dubernet-immobilier/" target="_blank" rel="noopener"><img src="img/dubernet.jpg" alt="Site de Dubernet Immobilier" loading="lazy"></a>
+        <div class="body">
+          <div class="row"><h3>Dubernet Immobilier</h3><span class="badge demo">Maquette</span></div>
+          <div class="kind">Agence immobilière · Cahors</div>
+          <p>Design éditorial haut de gamme, recherche de biens par type, commune et budget, demande d'estimation.</p>
+          <a class="link" href="https://kevinhadad36.github.io/dubernet-immobilier/" target="_blank" rel="noopener">Voir le site →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="https://kevinhadad36.github.io/ks-energie/" target="_blank" rel="noopener"><img src="img/ks.jpg" alt="Site de KS Energie" loading="lazy"></a>
+        <div class="body">
+          <div class="row"><h3>KS Energie</h3><span class="badge">Site vitrine</span></div>
+          <div class="kind">Chauffage, climatisation, plomberie</div>
+          <p>Présentation des services, méthode, zone d'intervention dans le Sud toulousain et demande de devis.</p>
+          <a class="link" href="https://kevinhadad36.github.io/ks-energie/" target="_blank" rel="noopener">Voir le site →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="https://kevinhadad36.github.io/chez-abdoul/" target="_blank" rel="noopener"><img src="img/abdoul.jpg" alt="Site de Chez Abdoul" loading="lazy"></a>
+        <div class="body">
+          <div class="row"><h3>Chez Abdoul</h3><span class="badge">Site vitrine</span></div>
+          <div class="kind">Primeur &amp; épicerie · Toulouse</div>
+          <p>Rayons, horaires, avis clients, appel direct et commande en click &amp; collect.</p>
+          <a class="link" href="https://kevinhadad36.github.io/chez-abdoul/" target="_blank" rel="noopener">Voir le site →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="https://kevinhadad36.github.io/iqra-toulouse/" target="_blank" rel="noopener"><img src="img/iqra.jpg" alt="Site d'Iqra Toulouse" loading="lazy"></a>
+        <div class="body">
+          <div class="row"><h3>Iqra Toulouse</h3><span class="badge">Site vitrine</span></div>
+          <div class="kind">Cours particuliers</div>
+          <p>Site d'un professeur : méthode, cours à domicile et en visio, questions fréquentes, prise de contact.</p>
+          <a class="link" href="https://kevinhadad36.github.io/iqra-toulouse/" target="_blank" rel="noopener">Voir le site →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="https://kevinhadad36.github.io/permis-candidat-libre/" target="_blank" rel="noopener"><img src="img/permis.jpg" alt="Page de vente Permis en candidat libre" loading="lazy"></a>
+        <div class="body">
+          <div class="row"><h3>Permis en candidat libre</h3><span class="badge">Page de vente</span></div>
+          <div class="kind">Produit numérique</div>
+          <p>Page de vente d'un guide PDF : arguments, sommaire, questions fréquentes et parcours d'achat.</p>
+          <a class="link" href="https://kevinhadad36.github.io/permis-candidat-libre/" target="_blank" rel="noopener">Voir la page →</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="block" id="savoir-faire">
+    <div class="sec-head"><h2>Savoir-faire</h2><p>Ce que j'apporte sur un projet, de bout en bout.</p></div>
+    <div class="skills">
+      <div class="skill"><h4>Conception</h4><p>Cadrage du besoin, parcours utilisateur, maquettes et identité visuelle.</p></div>
+      <div class="skill"><h4>Développement</h4><p>Sites et applications web, applications mobiles, bases de données, comptes et espaces membres.</p></div>
+      <div class="skill"><h4>Mobile d'abord</h4><p>Interfaces testées sur téléphone, rapides et lisibles, avec mode sombre.</p></div>
+      <div class="skill"><h4>Mise en ligne</h4><p>Hébergement, nom de domaine, référencement de base et suivi après lancement.</p></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Un projet en tête ?</h2>
+    <p class="lead" style="margin:14px auto 0">Site, application ou outil de gestion : parlons-en.</p>
+    <a class="btn" href="tel:+33641478339">Appeler le 06 41 47 83 39</a>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  Tous les projets ci-dessus sont en ligne et consultables. Les mentions « Démo » et « Maquette » signalent des versions de démonstration aux contenus d'exemple.
+  <br><br>Code source : <a href="https://github.com/kevinhadad36" target="_blank" rel="noopener">github.com/kevinhadad36</a>
+</div></footer>
+</body>
+</html>
